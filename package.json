@@ -1,0 +1,28 @@
+{
+  "name": "framework-practica",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test tests/ui/specs --project=chromium",
+    "test:ui": "playwright test tests/ui/specs --project=chromium",
+    "test:api": "playwright test tests/api/specs --project=chromium",
+    "test:headed": "playwright test tests/ui/specs --project=chromium --headed",
+    "test:smoke": "playwright test tests/ui/specs/training/example.spec.ts --project=chromium",
+    "test:actions": "playwright test tests/ui/specs/training/actions.spec.ts --project=chromium",
+    "test:assertions": "playwright test tests/ui/specs/training/assertions.spec.ts --project=chromium",
+    "bdd": "cucumber-js",
+    "bdd:dry-run": "cucumber-js --dry-run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.1.0",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}
