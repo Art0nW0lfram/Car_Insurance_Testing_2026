@@ -1,10 +1,14 @@
 import { expect, type Page } from '@playwright/test';
-
 import { BasePage } from './BasePage';
+import { UiControl } from '../controls/UiControl';
 
 export class OwnerCarsPage extends BasePage {
   constructor(page: Page) {
     super(page);
+  }
+
+  get heading() {
+    return new UiControl(this.page.getByRole('heading', { name: 'Owner Cars' }));
   }
 
   get backButton() {

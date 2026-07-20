@@ -1,5 +1,7 @@
 import { type OwnerCreatePayload, type CarCreatePayload } from '../../api/client/insurance-api.client';
 
+export const CAR_CATEGORIES = ['EURO3', 'EURO4', 'EURO5', 'EURO6', 'HYBRID', 'ELECTRIC', null] as const;
+
 export const KNOWN_OWNER_IDS = {
   john: '11111111-1111-1111-1111-111111111111',
   alex: '12121212-1212-1212-1212-121212121212',
@@ -52,10 +54,8 @@ export function isBlankOrNone(value: string) {
 }
 
 export function buildApiOwnerData(overrides?: Partial<OwnerCreatePayload>): OwnerCreatePayload {
-  // ID numeric unic folosit strict pentru adresa de email
   const id = `${Date.now()}-${Math.floor(Math.random() * 99999)}`;
   
-  // Generăm 6 litere complet aleatorii pentru nume (fără cifre!)
   const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
   let randomNameSuffix = '';
   for (let i = 0; i < 6; i++) {
@@ -63,7 +63,7 @@ export function buildApiOwnerData(overrides?: Partial<OwnerCreatePayload>): Owne
   }
 
   return {
-    name: `Api Owner ${randomNameSuffix}`, // Ex: "Api Owner aBcDeF" (perfect valid pentru API)
+    name: `Api Owner ${randomNameSuffix}`,
     birthdate: '1990-05-15',
     year_of_driver_license: 2010,
     driver_license_cat: 'B',
@@ -73,7 +73,6 @@ export function buildApiOwnerData(overrides?: Partial<OwnerCreatePayload>): Owne
 }
 
 export function buildApiCarData(ownerId: string, overrides?: Partial<CarCreatePayload>): CarCreatePayload {
-  // Generăm 7 cifre complet random pentru VIN
   const randomSuffix = Math.floor(Math.random() * 9999999).toString().padStart(7, '0');
   return {
     vin: `JTDBR32E72${randomSuffix}`.slice(0, 16), 
